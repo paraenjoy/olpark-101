@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OlPark 101: an English guide for concert visitors at Olympic Park</title>
+<meta name="description" content="Which subway exit, which park gate, when the car parks fill up, and Korean phrases to show staff. An unofficial English guide for concerts at Seoul Olympic Park, built on KSPO&amp;CO open data.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6E3F8F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F3F2F7;--card:#FFFFFF;--ink:#17141D;--ink2:#4A4553;--ink3:#5B5664;--line:#EEECF2;--line2:#D7D3DE;
+  --pri:#6E3F8F;--pri-ink:#FFFFFF;--pri-soft:#EFE7F5;--pri-deep:#4E2A68;
+  --plate:#1F1D22;--plate-ink:#FFFFFF;--pole:#3D3B42;
+  --exit:#FFC20E;--l5:#996CAC;--l9:#BDB092;
+  --busy-bg:#FFF1C7;--busy-ink:#5A4300;--open-bg:#DDF3E7;--open-ink:#11643C;--rest-bg:#FBE4DF;--rest-ink:#8A2A1A;
+  --venue-bg:#6E3F8F;--venue-sub:#EADCF4;--shadow:0 6px 18px rgba(40,20,60,.07);
+  --t1:#DDF3E7;--i1:#1E7A4E;--t2:#DDEBFF;--i2:#1F5FC4;--t3:#FFE3EC;--i3:#B4235A;--t4:#FFE9DA;--i4:#B4521A;
+  --r:20px;
+  font-family:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0E0B13;--card:#1B1722;--ink:#F4F0F8;--ink2:#C9C2D3;--ink3:#A79FB3;--line:#2E2838;--line2:#3A3345;
+  --pri:#D2B3EA;--pri-ink:#1D1026;--pri-soft:#2E2540;--pri-deep:#E6D6F3;
+  --plate:#F4F0F8;--plate-ink:#1D1026;--pole:#2A2731;
+  --busy-bg:#3D3216;--busy-ink:#FFE29A;--open-bg:#173A2A;--open-ink:#8FE6B8;--rest-bg:#43201A;--rest-ink:#FFB4A3;
+  --venue-bg:linear-gradient(180deg,#2B1840 0%,#4A2668 100%);--venue-sub:#E6D6F3;--shadow:0 0 0 1px #2E2838;
+  --t1:#173A2A;--i1:#6FE0A6;--t2:#162A4A;--i2:#8DB8FF;--t3:#41192A;--i3:#FF8DB6;--t4:#3F2416;--i4:#FFAE7A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{min-height:100vh;min-height:100dvh;font-size:16px;line-height:1.45;-webkit-text-size-adjust:100%}
+a{color:var(--pri)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ko-deco{font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400}
+.plate{display:inline-block;font-weight:900;color:var(--plate-ink);background:var(--plate);border-radius:6px;padding:3px 10px;line-height:1.3;white-space:nowrap}
+.exitnum{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:5px;background:var(--exit);color:#1F1D22;font-weight:900;font-size:20px;line-height:1}
+.line{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:12px}
+.line.l5{background:var(--l5);color:#fff}.line.l9{background:var(--l9);color:#2E2814}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow)}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.chip.src{white-space:normal;border-radius:6px;background:var(--pri-soft);color:var(--pri-deep)}
+.chip.open{background:var(--open-bg);color:var(--open-ink)}
+.chip.rest{background:var(--rest-bg);color:var(--rest-ink)}
+.label{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.3px}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:0;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.pri{background:var(--pri);color:var(--pri-ink)}
+.btn.soft{background:var(--pri-soft);color:var(--pri-deep)}
+.btn.naver{background:#03C75A;color:#04210F;font-weight:900}
+.btn.ghost{background:transparent;border:1.5px solid var(--line2)}
+.btn.block{width:100%}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:var(--card);display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:60px;box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);min-height:44px}
+.logo .ko-deco{font-size:18px;line-height:1;color:var(--plate-ink);background:var(--plate);border-radius:6px;padding:6px 8px 5px}
+.logo b{font-size:19px;font-weight:900;letter-spacing:-.4px}
+.top .sp{flex:1}
+.offline{display:none;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--ink2);background:var(--bg);border-radius:999px;padding:6px 10px}
+.offline.on{display:inline-flex}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+.topnav{display:none}
+
+/* layout */
+main{max-width:520px;margin:0 auto;padding:12px 16px 96px}
+.view{display:none;flex-direction:column;gap:12px}
+.view.on{display:flex}
+.pagehead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:4px 2px}
+.pagehead h1,.pagehead h2{font-size:22px;font-weight:900;letter-spacing:-.4px}
+.pagehead .ko-deco{font-size:22px;color:var(--pri)}
+
+/* venue block */
+.venue{background:var(--venue-bg);color:#fff;border-radius:var(--r);padding:10px 12px 16px 18px;position:relative;overflow:hidden}
+.venue .row1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.venue .sub{font-size:13px;color:var(--venue-sub)}
+.venue .name{font-size:34px;font-weight:900;letter-spacing:-.8px;line-height:1.1}
+.venue .staff{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;position:relative}
+.venue .staff .ko-deco{font-size:20px}
+.venue .change{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:700;font-size:13px}
+.venue .glow{display:none}
+[data-theme=dark] .venue{padding-bottom:50px;box-shadow:0 0 24px rgba(160,100,210,.35)}
+[data-theme=dark] .venue .glow{display:block;position:absolute;left:0;right:0;bottom:0;height:44px;width:100%;filter:drop-shadow(0 0 3px rgba(217,182,245,.95))}
+
+/* route card */
+.route{display:flex;overflow:hidden}
+.pole{flex:none;width:62px;background:var(--pole);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:10px}
+.pole .exitnum{width:40px;height:40px;font-size:26px;border-radius:6px}
+.pole .vert{writing-mode:vertical-rl;font-weight:900;font-size:21px;color:#fff;letter-spacing:1px}
+.pole .lines{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.rows{flex:1;min-width:0;display:flex;flex-direction:column}
+.rows ol{list-style:none;margin:0;padding:8px 16px 4px}
+.rows .hint{font-size:12px;font-weight:700;color:var(--pri);padding:2px 0}
+.rows li.r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+.rows li.r:last-child{border-bottom:0}
+.rows .en{font-size:15px;font-weight:900}
+.rows .plate{font-size:17px}
+.rows .acts{display:flex;gap:8px;padding:4px 14px 14px}
+.rows .acts .btn{flex:1;font-size:13px;padding:0 10px}
+
+/* busy */
+.busy{display:flex;gap:14px;align-items:center;padding:12px 16px}
+.peak{flex:none;display:grid;place-items:center;text-align:center;width:56px;height:56px;border-radius:14px;background:var(--busy-bg);color:var(--busy-ink);font-weight:900;font-size:15px;line-height:1.05}
+.peak small{display:block;font-size:11px;font-weight:700}
+.busy h3{font-size:16px;font-weight:900;line-height:1.3}
+.chart{display:flex;align-items:flex-end;gap:5px;height:130px;margin-top:14px}
+.chart .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart .bw{flex:1;width:100%;display:flex;align-items:flex-end}
+.chart .bar{width:100%;border-radius:4px 4px 0 0;background:var(--line2);min-height:3px}
+.chart .bar.pk{background:var(--pri)}
+.chart .h{font-size:11px;color:var(--ink3)}
+.chart .h.pk{font-weight:900;color:var(--ink)}
+
+/* quick */
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quick a{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:700;min-height:44px}
+.quick span.ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px}
+
+/* lists */
+.box{padding:12px 16px}
+.box h2,.box h3{font-size:16px;font-weight:900}
+.list{list-style:none;margin:6px 0 0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list .grow{flex:1;min-width:0}
+.show{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}
+.show:last-child{border-bottom:0}
+.show .dt{flex:none;width:46px;text-align:center;line-height:1.1}
+.show .dt b{display:block;font-size:11px;color:var(--pri)}
+.show .dt span{font-size:20px;font-weight:900}
+.show .tt{font-size:14px;font-weight:700;min-width:0}
+.search{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--card);box-shadow:0 0 0 1px var(--line2);margin-top:10px}
+.search input{flex:1;min-width:0;border:0;background:transparent;font-size:16px;min-height:44px;outline:none}
+
+/* steps */
+.modes{display:flex;gap:6px;flex-wrap:wrap}
+.modes button{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line2);background:var(--card);font-weight:700;font-size:13px}
+.modes button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;padding:12px 14px}
+.step .n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pri-soft);color:var(--pri-deep);font-weight:900;font-size:14px}
+.step .body{flex:1;min-width:0}
+.step .pair{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap}
+.step .big{font-size:18px;font-weight:900;line-height:1.25}
+.step.done{background:var(--venue-bg);color:#fff}
+.step.done .n{background:#fff;color:#6E3F8F}
+.prose{padding:14px 16px;font-size:15px}
+.prose p+p{margin-top:8px}
+
+/* help */
+.sos{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:8px}
+.sos a{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:8px 12px;border-radius:16px;color:#fff;text-decoration:none}
+.sos b{font-size:22px;font-weight:900;line-height:1.1}
+.sos span{font-size:12px;font-weight:700}
+.hcard{display:flex;gap:12px;align-items:flex-start;padding:12px 16px}
+.hcard .ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px}
+.hcard h3{font-size:16px;font-weight:900}
+.call{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;padding:0 12px;border-radius:12px;background:var(--bg);text-decoration:none;color:var(--ink)}
+.call span{flex:1;font-size:14px;font-weight:700}
+.call b{font-size:13px;color:var(--pri-deep)}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;cursor:pointer;padding:6px 0}
+details p{font-size:14px;color:var(--ink2);padding:0 0 10px}
+.foot{font-size:12px;line-height:1.5;color:var(--ink3);padding:4px 4px 0}
+
+/* picker */
+.pick ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pick button.v{width:100%;display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;border-radius:16px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line2);text-align:left}
+.pick button.v[aria-checked=true]{box-shadow:0 0 0 2.5px var(--pri)}
+.pick .vn{display:block;font-size:16px;font-weight:900;line-height:1.25}
+.pick .vs{display:block;font-size:12px;color:var(--ink3)}
+.pick h1{font-size:26px;font-weight:900;letter-spacing:-.6px;line-height:1.2}
+
+/* tab bar */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{text-decoration:none;color:var(--ink3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;min-height:64px}
+.tabbar a[aria-current=page]{color:var(--pri);font-weight:900;box-shadow:inset 0 3px 0 var(--pri)}
+
+/* staff dialog (option 1 design) */
+dialog#staff{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#6E3F8F;color:#fff}
+dialog#staff::backdrop{background:#000a}
+dialog#staff,dialog#staff::backdrop{overscroll-behavior:contain}
+.st{min-height:100%;display:flex;flex-direction:column;gap:14px;padding:16px 16px 20px;max-width:560px;margin:0 auto}
+.st .bar{display:flex;justify-content:space-between;align-items:center}
+.st .x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center}
+.st .tip{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border-radius:999px;padding:8px 12px}
+.st .paper{flex:1;background:#fff;color:#17141D;border-radius:28px;padding:28px 24px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.st .hi{position:absolute;top:20px;left:24px;font-size:13px;font-weight:700;color:#6E3F8F;background:#EFE7F5;border-radius:999px;padding:4px 10px}
+.st .say{font-size:clamp(2rem,1.2rem + 4vw,2.9rem);font-weight:900;line-height:1.22;letter-spacing:-1px}
+.st .for{font-size:15px;font-weight:500;color:#4A4553;margin-top:10px}
+.st .cut{position:relative;height:0;border-top:2px dashed #DAD5E2;margin:22px -24px 18px}
+.st .cut:before,.st .cut:after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:#6E3F8F}
+.st .cut:before{left:-10px}.st .cut:after{right:-10px}
+.st .en{font-size:15px;color:#4A4553;line-height:1.5}
+.st h2{font-size:13px;font-weight:700;letter-spacing:.4px}
+.st .alt{display:flex;flex-direction:column;gap:8px}
+.st .alt button{text-align:left;min-height:56px;padding:10px 14px;border-radius:16px;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column}
+.st .alt button b{font-size:17px}.st .alt button span{font-size:14px}
+
+.toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.desk-only{display:none}
+
+/* desktop: one planning page */
+@media (min-width:1024px){
+  .tabbar{display:none}
+  .top{padding:10px 32px}
+  .topnav{display:flex;gap:6px;margin-left:20px}
+  .topnav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink2);font-size:14px;font-weight:700}
+  .topnav a[aria-current=page]{background:var(--pri-soft);color:var(--pri-deep)}
+  main{max-width:1200px;padding:28px 32px 48px}
+  main.plan{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;align-items:start}
+  main.plan .view{display:flex}
+  main.plan #pick{display:none}
+  main.plan #home{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+  main.plan #home>*{grid-column:span 12}
+  main.plan #home .planhead{grid-column:1/-1}
+  main.plan #home .venue{grid-column:1/6}
+  main.plan #home .route{grid-column:6/10}
+  main.plan #home .qr{grid-column:10/13}
+  main.plan #home .busy-wrap{grid-column:1/7}
+  main.plan #home .shows{grid-column:7/13}
+  main.plan #home .quick{display:none}
+  main.plan #go{grid-column:1/5}
+  main.plan #park{grid-column:5/9}
+  main.plan #help{grid-column:9/13}
+  .desk-only{display:block}
+  .mob-only{display:none}
+  .planhead h1{font-size:34px;font-weight:900;letter-spacing:-.8px;line-height:1.15}
+  .venue .name{font-size:52px}
+  .toast{bottom:32px}
+  main.plan .pole{display:none}
+}
+@media (pointer:coarse){.iconbtn,.btn{min-height:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#home" aria-label="OlPark 101 home"><span class="ko-deco" lang="ko">올팍</span><b>OlPark 101</b></a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#home" data-tab="home">My venue</a><a href="#go" data-tab="go">Get there</a><a href="#park" data-tab="park">At the park</a><a href="#help" data-tab="help">Help</a>
+  </nav>
+  <span class="sp"></span>
+  <span class="offline" id="offline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Saved for offline</span>
+  <button class="iconbtn" id="theme" type="button" aria-label="Switch to dark mode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+
+<main id="main">
+  <section class="view pick" id="pick" aria-labelledby="pick-h"></section>
+  <section class="view" id="home" aria-label="My venue"></section>
+  <section class="view" id="go" aria-labelledby="go-h"></section>
+  <section class="view" id="park" aria-labelledby="park-h"></section>
+  <section class="view" id="help" aria-labelledby="help-h"></section>
+</main>
+
+<nav class="tabbar" aria-label="Main">
+  <a href="#home" data-tab="home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9a2 2 0 0 0 0 4v5h18v-5a2 2 0 0 0 0-4V6H3z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>My venue</a>
+  <a href="#go" data-tab="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>Get there</a>
+  <a href="#park" data-tab="park"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l3 6H9zM7 13l5-4 5 4M5 21l7-8 7 8M12 13v8"/></svg>At the park</a>
+  <a href="#help" data-tab="help"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Help</a>
+</nav>
+
+<dialog id="staff" aria-labelledby="st-say">
+  <div class="st">
+    <div class="bar">
+      <button class="x" type="button" id="st-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span class="tip">Turn the screen to the staff</span>
+    </div>
+    <div class="paper">
+      <span class="hi" lang="ko">안녕하세요</span>
+      <div class="say" id="st-say" lang="ko"></div>
+      <div class="for" id="st-for" lang="ko">외국인 관람객이에요. 손으로 방향을 가리켜 주시면 감사해요.</div>
+      <div class="cut" aria-hidden="true"></div>
+      <div class="en" id="st-en"></div>
+    </div>
+    <h2>OTHER PHRASES</h2>
+    <div class="alt" id="st-alt"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const DATA=/*__DATA__*/;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const V=Object.fromEntries(DATA.venues.map(v=>[v.id,v]));
+const FAQ=DATA.faq;
+const desk=matchMedia('(min-width:1024px)');
+
+// Seoul date for lawn status
+const seoul=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',weekday:'short',day:'numeric',month:'short'});
+const seoulMonth=+new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric'}).format(new Date());
+
+let venueId=new URLSearchParams(location.search).get('v');
+if(venueId&&V[venueId]) store.set('olpark.venue',venueId); else venueId=store.get('olpark.venue');
+if(!V[venueId]) venueId=null;
+let pickSel=venueId||'kspo';
+let mode='subway';
+
+const pct=(o)=>{const t=o.ok+o.busy+o.full;return t?Math.round(o.full/t*100):0};
+const plate=(t,s=17)=>`<span class="plate" lang="ko" style="font-size:${s}px">${esc(t)}</span>`;
+const lines=v=>(v.lines||[]).map(l=>`<span class="line l${l}" aria-label="Line ${l}">${l}</span>`).join('');
+const ICON={
+  lawn:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M6 20c0-6 2-10 6-14 4 4 6 8 6 14"/></svg>`,
+  water:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>`,
+  wc:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><path d="M8 9v12M16 9l-3 7h6l-3-7v12"/></svg>`,
+  bag:`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16l-1.5 13h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>`,
+  pin:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/></svg>`,
+  aid:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M12 10v6M9 13h6M9 6V4h6v2"/></svg>`,
+  food:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3v8a3 3 0 0 0 6 0V3M8 3v18M17 3c-2 2-2 6 0 8v10"/></svg>`,
+  phone:`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>`,
+  search:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`
+};
+
+// lightstick ocean (dark mode only), fixed seed so it does not jump
+function glow(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const cols=['#D9B6F5','#D9B6F5','#D9B6F5','#D9B6F5','#7FE3C4','#FF9CC8','#FFE07A','#8DB8FF'];let d='';
+  for(let row=0;row<7;row++){const y=10+row*7.5,rad=1.2+row*.45,n=26+row*4;for(let i=0;i<n;i++)d+=`<circle cx="${(2+r()*354).toFixed(0)}" cy="${(y+(r()-.5)*5).toFixed(0)}" r="${rad.toFixed(1)}" fill="${cols[Math.floor(r()*cols.length)]}" opacity="${(.55+r()*.45).toFixed(2)}"/>`}
+  return `<svg class="glow" aria-hidden="true" viewBox="0 0 358 62" preserveAspectRatio="none">${d}</svg>`}
+
+function renderPick(){
+  const el=$('#pick');
+  el.innerHTML=`<div><h1 id="pick-h">Which venue is on your ticket?</h1>
+    <div class="ko-deco" lang="ko" style="font-size:18px;color:var(--pri);margin-top:4px">티켓에 적힌 공연장</div>
+    <p class="small muted" style="margin-top:2px">Korean tickets may show only the Korean name. Match it below.</p></div>
+    <ul role="radiogroup" aria-labelledby="pick-h">${DATA.venues.map(v=>`<li><button class="v" type="button" role="radio" aria-checked="${v.id===pickSel}" data-v="${v.id}">
+      <span style="flex:1;min-width:0"><span class="vn">${esc(v.name)}${v.id===pickSel?' <span style="font-size:12px;color:var(--pri)">Selected</span>':''}</span><span class="vs">${esc(v.cap)}</span></span>${plate(v.plate,16)}</button></li>`).join('')}</ul>
+    <button class="btn pri block" type="button" id="pick-save" style="min-height:52px;font-size:16px;font-weight:900">Save ${esc(V[pickSel].name)} as my venue</button>
+    <p class="small muted" style="text-align:center">Saved on this phone only.</p>`;
+  el.querySelectorAll('button.v').forEach(b=>b.onclick=()=>{pickSel=b.dataset.v;renderPick();el.querySelector(`[data-v="${pickSel}"]`).focus()});
+  $('#pick-save').onclick=()=>{venueId=pickSel;store.set('olpark.venue',venueId);renderAll();go('home')};
+}
+
+function routeRows(v){
+  if(!v.station) return `<ol><li class="r" style="display:block"><b>No station or gate on the official page.</b><p class="small muted" style="margin-top:4px">${esc(v.note||'')}</p></li></ol>`;
+  const g=v.gates[0];
+  return `<ol>
+    <li class="hint">Match these Korean words to the signs</li>
+    <li class="r"><div><div class="label">SUBWAY</div><div class="en">Olympic Park Stn</div></div>${plate('올림픽공원역')}</li>
+    <li class="r"><div><div class="label">EXIT</div><div class="en">Exit ${esc(v.exit)}</div></div><span class="exitnum" aria-label="Exit ${esc(v.exit)} sign">${esc(v.exit)}</span></li>
+    ${g?`<li class="r"><div><div class="label">PARK GATE</div><div class="en">${esc(g.en)}</div></div>${plate(g.ko)}</li>`:''}
+    <li class="r"><div><div class="label">PARKING</div><div class="en">Lot ${esc(v.lot)}</div></div><span class="small muted">if you drive</span></li></ol>`;
+}
+
+function renderHome(){
+  const v=V[venueId],c=DATA.cong,hours=c.hours.map(h=>({...h,p:h.full})),max=Math.max(...hours.map(h=>h.p));
+  const wkE=pct(c.wk.weekend),wkD=pct(c.wk.weekday);
+  $('#home').innerHTML=`
+    <div class="planhead desk-only"><p style="font-size:14px;font-weight:700;color:var(--pri)">Plan your show day <span class="ko-deco" lang="ko" style="font-size:16px">공연 날 준비</span></p>
+      <h1>Everything you need between the subway and your seat.</h1></div>
+    <div class="venue">
+      <div class="row1"><span class="sub">Your saved venue</span><button class="change" type="button" id="change">Change</button></div>
+      <div class="name">${esc(v.name)}</div>
+      <div class="staff"><span class="ko-deco" lang="ko">${esc(v.staff)}</span><span class="sub small">what staff call it</span></div>
+      ${glow()}
+    </div>
+    <div class="card route">
+      ${v.station?`<div class="pole" aria-hidden="true"><span class="exitnum">${esc(v.exit)}</span><span class="vert" lang="ko">올림픽공원</span><span class="lines">${lines(v)}</span></div>`:''}
+      <div class="rows">${routeRows(v)}
+        <div class="acts"><button class="btn soft" type="button" data-copy="${esc(v.staff)}">Copy name</button><button class="btn pri" type="button" data-staff="way">Show to staff</button></div>
+      </div>
+    </div>
+    <div class="card qr desk-only box" style="text-align:center">
+      <div style="width:150px;margin:6px auto 10px;background:#fff;padding:6px;border-radius:10px" role="img" aria-label="QR code for this guide with ${esc(v.name)} selected">${v.qr}</div>
+      <h3>Take it on your phone</h3><p class="small muted" style="margin-top:4px">Scan at your hotel. The guide saves itself for offline use in the park.</p>
+    </div>
+    <div class="busy-wrap card">
+      <div class="busy"><span class="peak">13–16<small>PEAK</small></span>
+        <div><h3>Weekend parking fills up 13:00–16:00</h3><p class="small muted">Park lot records. Come by subway if you can.</p>
+        <span class="chip src" style="margin-top:6px">Park data · ${c.n} records, ${c.from.slice(0,7)} to ${c.to.slice(0,7)}</span></div></div>
+      <div class="desk-only" style="padding:0 16px 16px">
+        <p class="small muted" style="margin-top:4px">Weekend records of full car parks, by hour</p>
+        <div class="chart" role="img" aria-label="Weekend records of full car parks, by hour. Most between 13:00 and 16:00.">
+          ${hours.map(h=>{const pk=h.h>=13&&h.h<=15;return `<div class="b"><div class="bw"><div class="bar${pk?' pk':''}" style="height:${max?Math.max(3,h.p/max*100):3}%"></div></div><span class="h${pk?' pk':''}">${h.h}</span></div>`}).join('')}
+        </div>
+        <p class="small" style="margin-top:10px"><b>${wkE}%</b> of weekend records were full, against <b>${wkD}%</b> on weekdays.</p>
+      </div>
+    </div>
+    <div class="quick mob-only">
+      <a href="#park"><span class="ic" style="background:var(--t1);color:var(--i1)">${ICON.lawn}</span>Lawns</a>
+      <a href="#park"><span class="ic" style="background:var(--t2);color:var(--i2)">${ICON.water}</span>Water</a>
+      <a href="#park"><span class="ic" style="background:var(--t3);color:var(--i3)">${ICON.wc}</span>Toilets</a>
+      <a href="#help"><span class="ic" style="background:var(--t4);color:var(--i4)">${ICON.bag}</span>Lost item</a>
+    </div>
+    <div class="card box shows">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h2>Shows at Olympic Park</h2><span class="small muted">Data to ${DATA.perf[0].d}</span></div>
+      <label class="search"><span class="sr">Search shows</span>${ICON.search}<input id="q" type="search" placeholder="Search by artist or show" autocomplete="off"></label>
+      <div id="shows" style="margin-top:4px"></div>
+    </div>`;
+  $('#change').onclick=()=>{pickSel=venueId;renderPick();go('pick')};
+  const q=$('#q');q.oninput=()=>renderShows(q.value);renderShows('');
+}
+function renderShows(q){
+  q=q.trim().toLowerCase();
+  const list=(q?DATA.perf.filter(p=>p.t.toLowerCase().includes(q)):DATA.perf).slice(0,q?20:5);
+  const M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+  $('#shows').innerHTML=list.length?list.map(p=>`<a class="show" href="${esc(p.u)}" target="_blank" rel="noopener"><span class="dt"><b>${M[+p.d.slice(5,7)-1]} ${p.d.slice(0,4)}</b><span>${+p.d.slice(8,10)}</span></span><span class="tt">${esc(p.t)}</span></a>`).join(''):`<p class="small muted" style="padding:10px 0">No show matches. The list runs to ${DATA.perf[0].d}.</p>`;
+}
+
+function renderGo(){
+  const v=V[venueId],f=FAQ;
+  const tabs=[['subway','Subway'],['bus','Airport bus'],['train','Train'],['car','Car']];
+  let body='';
+  if(mode==='subway'){
+    if(!v.station) body=`<div class="card prose"><p>${esc(v.note)}</p><p class="muted small">${esc(f[0].a)}</p></div>`;
+    else{const g=v.gates;body=`<p style="font-size:13px;font-weight:700;color:var(--pri)">Match the Korean word on each sign</p>
+      <ol class="steps">
+        <li class="card step"><span class="n">1</span><div class="body"><div style="display:flex;align-items:center;gap:6px">${lines(v)}<span class="small muted">Line ${v.lines.join(' or ')}</span></div>
+          <div class="pair" style="margin-top:4px"><div class="big">Get off at Olympic Park Stn</div>${plate('올림픽공원역')}</div></div></li>
+        <li class="card step"><span class="n">2</span><div class="body"><div class="pair"><div><div class="small muted">Follow the yellow number</div><div class="big">Take Exit ${esc(v.exit)}</div></div><span class="exitnum" style="width:36px;height:36px;font-size:24px">${esc(v.exit)}</span></div></div></li>
+        ${g.length?`<li class="card step"><span class="n">3</span><div class="body"><div class="pair"><div><div class="small muted">Into the park</div><div class="big">${esc(g[0].en)}</div>${g[1]?`<div class="small muted">or ${esc(g[1].en)} · <span lang="ko">${esc(g[1].ko)}</span></div>`:''}</div>${plate(g[0].ko,18)}</div></div></li>`:''}
+        <li class="card step done"><span class="n"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></span><div class="body"><div class="big">${esc(v.name)}</div><div class="small" style="color:var(--venue-sub)">Not sure? Use Show to staff.</div></div></li>
+      </ol>`}
+  }else if(mode==='bus') body=`<div class="card prose"><p>${esc(f[1].a)}</p><span class="chip src" style="margin-top:8px">Park FAQ</span></div>`;
+  else if(mode==='train') body=`<div class="card prose"><p>${esc(f[2].a)}</p><span class="chip src" style="margin-top:8px">Park FAQ</span></div>`;
+  else{const lot=DATA.cong.lots[v.lot];body=`<div class="card prose">${v.lot?`<p><b>Nearest car park: ${esc(v.lot)}.</b>${lot?` It was logged full in ${pct(lot)}% of its ${lot.ok+lot.busy+lot.full} records.`:''}</p>`:''}<p>${esc(f[3].a)}</p><p>${esc(f[4].a)}</p><span class="chip src" style="margin-top:8px">Park data and FAQ</span></div>`}
+  $('#go').innerHTML=`<div class="pagehead"><h2 id="go-h">Get there</h2><span class="ko-deco" lang="ko">가는 길</span></div>
+    <div class="modes" role="tablist" aria-label="How you travel">${tabs.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===mode}" data-mode="${k}">${t}</button>`).join('')}</div>
+    ${body}
+    <div style="display:flex;gap:8px"><a class="btn naver" style="flex:1" href="https://map.naver.com/p/search/${encodeURIComponent(v.staff)}" target="_blank" rel="noopener">Open in NAVER Map</a><button class="btn pri" style="flex:1" type="button" data-staff="way">Show to staff</button></div>`;
+  $('#go').querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;renderGo();$(`#go [data-mode="${mode}"]`).focus()});
+}
+
+function renderPark(){
+  const f=FAQ,today=seoul.format(new Date());
+  $('#park').innerHTML=`<div class="pagehead"><h2 id="park-h">At the park</h2><span class="ko-deco" lang="ko">공원에서</span></div>
+    <div class="card box"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Lawns today</h3><span class="small muted">${today}</span></div>
+      <p class="small muted">Big lawns rest from 1 Nov to 31 May.</p>
+      <ul class="list">${DATA.lawn.map(l=>{const open=!l.season||(seoulMonth>=l.season[0]&&seoulMonth<=l.season[1]);return `<li><span class="grow" style="font-size:14px;font-weight:700">${esc(l.n)}</span><span lang="ko" style="font-size:15px;font-weight:900">${esc(l.ko)}</span>${open?'<span class="chip open">Open</span>':'<span class="chip rest">Opens 1 June</span>'}</li>`}).join('')}</ul>
+      <span class="chip src" style="margin-top:6px">Park lawn data</span></div>
+    <div class="card hcard"><span class="ic" style="background:var(--t4);color:var(--i4)">${ICON.food}</span><div><h3>Food and drinks</h3><p class="small muted">${esc(f[6].a)}</p></div></div>
+    <div class="card hcard"><span class="ic" style="background:var(--t3);color:var(--i3)">${ICON.wc}</span><div><h3>Restrooms</h3><p class="small muted">${esc(f[7].a)} ${esc(f[8].a)}</p>
+      <div style="margin-top:6px;display:flex;align-items:center;gap:8px">${plate('여자 화장실',16)}<span class="small muted">Women's restroom</span></div></div></div>
+    <div class="card hcard"><span class="ic" style="background:var(--t2);color:var(--i2)">${ICON.water}</span><div><h3>Drinking water</h3><p class="small muted">${esc(f[9].a.replace(/^Yes\.\s*/,''))}</p></div></div>
+    <div class="card box"><h3>Park rules</h3><p class="small muted" style="margin-top:4px">${[f[11].a,f[12].a,f[13].a].map(a=>esc(a.replace(/^(No|Yes)\.\s*/,''))).join(' ')}</p><p class="small muted" style="margin-top:6px">${esc(f[5].a)}</p></div>`;
+}
+
+function renderHelp(){
+  const f=FAQ;
+  $('#help').innerHTML=`<div class="pagehead"><h2 id="help-h">Help</h2><span class="ko-deco" lang="ko">도움</span></div>
+    <div class="sos">
+      <a href="tel:119" style="background:#C8372D"><b>119</b><span>Fire · Ambulance</span></a>
+      <a href="tel:112" style="background:#1F3E8A"><b>112</b><span>Police</span></a>
+      <a href="tel:1330" style="background:#1F1D22"><b>1330</b><span>Travel help · English 24/7</span></a>
+    </div>
+    <div class="card hcard"><span class="ic" style="background:var(--t4);color:var(--i4)">${ICON.bag}</span><div style="flex:1;min-width:0"><h3>I lost something</h3>
+      <p class="small muted">Call or visit an info centre, or report it on the <a href="https://www.ksponco.or.kr/olympicpark/" target="_blank" rel="noopener">park website</a>.</p>
+      <div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">${plate('평화의광장',15)}${plate('만남의광장',15)}<span class="small muted">info centres</span></div>
+      <a class="call" href="tel:+82221803564">${ICON.phone}<span>Peace Plaza</span><b>+82 2-2180-3564</b></a>
+      <a class="call" href="tel:+82221803566">${ICON.phone}<span>Meeting Plaza</span><b>+82 2-2180-3566</b></a>
+      <button class="btn soft block" type="button" data-staff="item" style="margin-top:8px">Show “lost item” to staff</button></div></div>
+    <div class="card hcard"><span class="ic" style="background:var(--pri-soft);color:var(--pri)">${ICON.pin}</span><div style="flex:1;min-width:0"><h3>I am lost in the park</h3><p class="small muted">${esc(f[16].a)}</p>
+      <button class="btn pri block" type="button" data-staff="lost" style="margin-top:8px">Show “I am lost” to staff</button></div></div>
+    <div class="card hcard"><span class="ic" style="background:var(--t1);color:var(--i1)">${ICON.aid}</span><div><h3>I need first aid</h3><p class="small muted">${esc(f[15].a)} In an emergency call 119.</p>
+      <button class="btn soft block" type="button" data-staff="aid" style="margin-top:8px">Show “please call 119” to staff</button></div></div>
+    <div class="card box"><h3>Questions visitors ask</h3>${f.map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}</div>
+    <p class="foot">Data: KSPO&amp;CO open data on data.go.kr, used under KOGL Type 1 (공공누리 제1유형). Independent guide, not run by Olympic Park or KSPO&amp;CO. Built ${DATA.built}.</p>`;
+}
+
+// show-to-staff phrases
+function phrases(){const v=V[venueId],g=v.gates[0];return{
+  way:{ko:`${v.staff}<br>가는 길을<br>알려주세요.`,en:`“Please tell me the way to ${v.name}.”`},
+  gate:g?{ko:`${g.ko}이<br>어디예요?`,en:`“Where is ${g.en}?”`}:null,
+  lost:{ko:`길을 잃었어요.<br>${v.staff}에<br>가려고 해요.`,en:`“I am lost. I am trying to get to ${v.name}.”`},
+  item:{ko:`분실물을<br>찾으러 왔어요.`,en:`“I am here to find a lost item.”`},
+  aid:{ko:`다쳤어요.<br>119를<br>불러 주세요.`,en:`“I am hurt. Please call 119.”`}}}
+const dlg=$('#staff');let lastFocus=null;
+function openStaff(key){const P=phrases();lastFocus=document.activeElement;showPhrase(P,key);if(!dlg.open)dlg.showModal()}
+function showPhrase(P,key){const p=P[key]||P.way;$('#st-say').innerHTML=p.ko;$('#st-en').textContent=p.en;
+  $('#st-alt').innerHTML=Object.entries(P).filter(([k,x])=>x&&k!==key).map(([k,x])=>`<button type="button" data-k="${k}"><b lang="ko">${x.ko.replace(/<br>/g,' ')}</b><span>${esc(x.en.replace(/[“”]/g,''))}</span></button>`).join('');
+  $('#st-alt').querySelectorAll('button').forEach(b=>b.onclick=()=>showPhrase(P,b.dataset.k))}
+$('#st-close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{if(lastFocus)lastFocus.focus()});
+
+// copy
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800)};
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');if(c){navigator.clipboard?.writeText(c.dataset.copy).then(()=>toast(`Copied: ${c.dataset.copy}`),()=>toast(c.dataset.copy));return}
+  const s=e.target.closest('[data-staff]');if(s){openStaff(s.dataset.staff)}
+});
+
+// theme
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');$('meta[name=theme-color]').content=t==='dark'?'#0E0B13':'#6E3F8F'}
+setTheme(store.get('olpark.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';store.set('olpark.theme',t);setTheme(t)};
+
+// routing
+function go(view){
+  if(!venueId) view='pick';
+  const plan=desk.matches&&view!=='pick';
+  $('#main').classList.toggle('plan',plan);
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===view));
+  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelector('.tabbar').style.display=view==='pick'?'none':'';
+  if(plan&&view!=='home'){$('#'+view).scrollIntoView({block:'start'})}else window.scrollTo(0,0);
+}
+function renderAll(){renderPick();if(venueId){renderHome();renderGo();renderPark();renderHelp()}}
+window.addEventListener('hashchange',()=>go((location.hash||'#home').slice(1)));
+desk.addEventListener('change',()=>go((location.hash||'#home').slice(1)));
+renderAll();go(venueId?((location.hash||'#home').slice(1)):'pick');
+
+// offline
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>$('#offline').classList.add('on')).catch(()=>{})}
+</script>
+</body>
+</html>

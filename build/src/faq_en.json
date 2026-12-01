@@ -1,0 +1,19 @@
+[
+{"src":37,"g":"Getting here","q":"Which subway exit should I use?","a":"Olympic Park Station (Line 5 / Line 9), Exit 3 leads to East Gate 2 and the Meeting Plaza side, where the indoor venues are. Mongchontoseong Station (Line 8), Exit 1 opens onto the Peace Plaza. Hanseong Baekje Station (Line 9), Exit 2 is next to South Gate 4."},
+{"src":37,"g":"Getting here","q":"Is there an airport bus?","a":"The park's own FAQ lists airport bus 6300 at East Gate 2 (Olympic Park Station) and 6006 / 6006-1 at the Olympic Center stop. Routes change, so confirm on the day."},
+{"src":48,"g":"Getting here","q":"I am arriving by train or express bus. What is the route?","a":"From Seoul Station: Line 4 to Dongdaemun History & Culture Park, change to Line 5 (Macheon direction), get off at Olympic Park. From the Express Bus Terminal: Line 9 (VHS Medical Center direction) straight to Olympic Park Station."},
+{"src":14,"g":"Getting here","q":"How early should I come if someone is driving me?","a":"The park asks drivers to allow about one extra hour close to show time because the surrounding roads jam, and recommends public transport instead."},
+{"src":46,"g":"Getting here","q":"How much is parking?","a":"Pay on exit. Standard cars are charged 600 won per 10 minutes; large vehicles 1,200 won per 10 minutes. Leaving and re-entering starts a new charge."},
+{"src":7,"g":"While you wait","q":"What are the park hours?","a":"On foot or by bicycle: 5:00 to 22:00. The Peace Plaza and Meeting Plaza stay open until midnight. Vehicle gates: 6:00 to 22:00, except on nights with events."},
+{"src":4,"g":"While you wait","q":"Where can I buy food and drinks?","a":"Outdoor kiosks run 10:00 to 18:00. The main store, in front of the handball arena, runs 8:00 to 22:00 every day. Other kiosks open flexibly on event days and weekends."},
+{"src":27,"g":"While you wait","q":"Where are the restrooms?","a":"There are 13 outdoor restrooms, around the Peace Plaza, the Meeting Plaza, Mongchontoseong and the arenas."},
+{"src":1,"g":"While you wait","q":"The women's restroom queue is very long.","a":"At shows with many female visitors the park converts some men's restrooms to women's and changes the signs and floor arrows. Follow the temporary signs; a converted restroom may be closer than the queue you are in."},
+{"src":33,"g":"While you wait","q":"Is there free drinking water?","a":"Yes. The park runs 18 drinking fountains and tests the water quality every year."},
+{"src":38,"g":"While you wait","q":"Can I sit on the grass?","a":"Most lawns are open all year. The 88 Lawn Field, Global Village Park and the SOMA Museum lawn open only from June 1 to October 31, when the grass is not dormant. See today's status above."},
+{"src":11,"g":"Rules","q":"Can I smoke in the park?","a":"No. Olympic Park is a designated non-smoking park."},
+{"src":29,"g":"Rules","q":"Can I fly a drone to film?","a":"No. Personal drone flights are not allowed anywhere in the park."},
+{"src":35,"g":"Rules","q":"Can I bring my dog?","a":"Dogs are allowed on a leash, with a muzzle and waste bags. Pets are not allowed inside the Rose Garden."},
+{"src":26,"g":"If something goes wrong","q":"I lost something at the concert.","a":"Use the Lost & Found page on the Olympic Park website, or go to an information centre: Peace Plaza (02-2180-3564, 3565) or Meeting Plaza (02-2180-3566)."},
+{"src":41,"g":"If something goes wrong","q":"Can I buy medicine in the park?","a":"The convenience stores sell plasters and bandages only. They cannot sell prescription medicine."},
+{"src":6,"g":"If something goes wrong","q":"Who do I tell about a safety problem or broken facility?","a":"Tell a patrolling guard or the booth at any gate. Guards are posted across the park."}
+]
