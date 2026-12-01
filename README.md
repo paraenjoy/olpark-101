@@ -10,4 +10,7 @@ Entry for the 2026 KSPO&CO public data contest (한국체육산업개발 공공�
 - Data: KSPO&CO open datasets on data.go.kr, used under KOGL Type 1 (공공누리 제1유형).
 - Independent guide. Not operated by Olympic Park or KSPO&CO.
 
-This is the first public version. The redesigned version (option 3 design) will replace it at the same address.
+## Version history
+
+- **Submitted version**: commit `9d1765a`, live at the contest deadline (2026-12-01 18:00 KST).
+- Later commits are design improvements made after submission. The service plan and data are unchanged.
